@@ -2,35 +2,138 @@
 
 @layer base {
   :root {
-    --brand-orange: #E87700;
-    --brand-orange-light: #FF8C1A;
-    --brand-charcoal: #27272A;
+    --asphalt-dark: #1A1A1A;
+    --concrete-dark: #222222;
+    --concrete-panel: #282828;
+    --steel-border: #3D3D3D;
+    --steel-light: #525252;
+    --safety-orange: #D9531E;
+    --machinery-yellow: #E5A000;
+    --raw-white: #E8E6E1;
+    --concrete-muted: #A3A09A;
+  }
+
+  /* Enforce 0px border-radius across all elements */
+  *,
+  *::before,
+  *::after {
+    border-radius: 0px !important;
   }
 
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #1A1A1A;
+    color: #E8E6E1;
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    letter-spacing: -0.03em;
   }
 
   .font-mono-tech {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Roboto Mono', monospace;
   }
 }
 
-/* Subtle architectural grid background */
-.bg-blueprint-grid {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+/* Structural Engineering Grid Background */
+.bg-structural-grid {
+  background-color: #1A1A1A;
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
 }
 
-.bg-blueprint-grid-light {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(24, 24, 27, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 24, 27, 0.04) 1px, transparent 1px);
+/* Subtle diagonal industrial hazard pattern for technical bars */
+.bg-hazard-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #D9531E,
+    #D9531E 10px,
+    #1A1A1A 10px,
+    #1A1A1A 20px
+  );
+}
+
+.bg-hazard-stripe-yellow {
+  background: repeating-linear-gradient(
+    -45deg,
+    #E5A000,
+    #E5A000 10px,
+    #1A1A1A 10px,
+    #1A1A1A 20px
+  );
+}
+
+/* Brutal / Heavy Industrial Buttons & Interactive Plates */
+.btn-steel-primary {
+  background-color: #D9531E;
+  color: #111111;
+  border: 2px solid #D9531E;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow: 4px 4px 0px 0px #0D0D0D;
+  transition: none;
+}
+
+.btn-steel-primary:hover {
+  background-color: #E8E6E1;
+  color: #111111;
+  border-color: #E8E6E1;
+  box-shadow: 4px 4px 0px 0px #D9531E;
+}
+
+.btn-steel-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #D9531E;
+}
+
+.btn-steel-secondary {
+  background-color: #222222;
+  color: #E8E6E1;
+  border: 2px solid #525252;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow: 4px 4px 0px 0px #0D0D0D;
+  transition: none;
+}
+
+.btn-steel-secondary:hover {
+  background-color: #E8E6E1;
+  color: #111111;
+  border-color: #E8E6E1;
+  box-shadow: 4px 4px 0px 0px #D9531E;
+}
+
+.btn-steel-yellow {
+  background-color: #E5A000;
+  color: #111111;
+  border: 2px solid #E5A000;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow: 4px 4px 0px 0px #0D0D0D;
+  transition: none;
+}
+
+.btn-steel-yellow:hover {
+  background-color: #1A1A1A;
+  color: #E5A000;
+  border-color: #E5A000;
+  box-shadow: 4px 4px 0px 0px #E5A000;
+}
+
+/* Heavy Structural Card */
+.card-concrete {
+  background-color: #222222;
+  border: 2px solid #3D3D3D;
+  transition: none;
+}
+
+.card-concrete:hover {
+  border-color: #D9531E;
+  background-color: #262626;
 }

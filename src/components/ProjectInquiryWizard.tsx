@@ -4,15 +4,16 @@ import {
   ArrowRight,
   ArrowLeft,
   Send,
-  MessageCircle,
+  MessageSquare,
   Copy,
-  CheckCircle2,
+  CheckSquare,
   ClipboardList,
   MapPin,
   CalendarClock,
   FileText,
   UserCheck,
-  AlertCircle,
+  AlertTriangle,
+  Phone,
 } from 'lucide-react';
 import { COMPANY_INFO, Language, translations } from '../data/translations';
 import { LegalModalType } from './LegalModals';
@@ -31,7 +32,10 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
   const t = translations[lang].inquiry;
 
   const [step, setStep] = useState<number>(1);
-  const [selectedServices, setSelectedServices] = useState<string[]>(['reinforcing_steel', 'building_construction']);
+  const [selectedServices, setSelectedServices] = useState<string[]>([
+    'reinforcing_steel',
+    'building_construction',
+  ]);
   const [region, setRegion] = useState<string>(t.step2.regions[1]);
   const [scope, setScope] = useState<string>(t.step2.scopes[0]);
   const [customLocation, setCustomLocation] = useState<string>('');
@@ -47,7 +51,6 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [copied, setCopied] = useState<boolean>(false);
 
-  // Sync defaults when language changes
   useEffect(() => {
     setRegion(t.step2.regions[1]);
     setScope(t.step2.scopes[0]);
@@ -55,7 +58,6 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
     setSelectedDocs([t.step4.docs[0]]);
   }, [lang]);
 
-  // Handle preselected service from service cards
   useEffect(() => {
     if (preselectedService) {
       setSelectedServices((prev) =>
@@ -87,7 +89,7 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
   const buildSummaryText = () => {
     const servicesList = getSelectedServiceLabels().join(', ');
     return [
-      `=== PROJEKTANFRAGE | BEKTAS BAU GMBH ===`,
+      `=== PROJEKTANFRAGE // BEKTAS BAU GMBH ===`,
       `1. Bauleistungen: ${servicesList}`,
       `2. Region: ${region}${customLocation ? ` (${customLocation})` : ''}`,
       `3. Einsatzart: ${scope}`,
@@ -144,7 +146,11 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
   const handleSendWhatsapp = () => {
     if (!validateFinalStep()) return;
     const text = encodeURIComponent(buildSummaryText());
-    window.open(`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${text}`, '_blank', 'noopener,noreferrer');
+    window.open(
+      `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${text}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
   const handleCopySummary = () => {
@@ -155,186 +161,206 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
 
   const progressPercentage = step * 20;
 
-  const stepIcons = [
-    { num: 1, icon: ClipboardList },
-    { num: 2, icon: MapPin },
-    { num: 3, icon: CalendarClock },
-    { num: 4, icon: FileText },
-    { num: 5, icon: UserCheck },
+  const stepMeta = [
+    { num: 1, code: '01', icon: ClipboardList },
+    { num: 2, code: '02', icon: MapPin },
+    { num: 3, code: '03', icon: CalendarClock },
+    { num: 4, code: '04', icon: FileText },
+    { num: 5, code: '05', icon: UserCheck },
   ];
 
   return (
-    <section id="inquiry" className="relative overflow-hidden bg-zinc-900 py-24 border-y border-zinc-800/80">
-      <div className="bg-blueprint-grid pointer-events-none absolute inset-0 opacity-60" />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Left Column: Explanation & Trust Card */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E87700]/40 bg-[#E87700]/10 px-3.5 py-1.5 text-xs font-bold tracking-wider text-[#E87700] uppercase">
-              <ClipboardList className="h-3.5 w-3.5" />
-              <span>{t.eyebrow}</span>
+    <section
+      id="inquiry"
+      className="relative bg-[#1E1E1E] py-24 border-y-2 border-[#3D3D3D] bg-structural-grid"
+    >
+      {/* Top Hazard Accent Bar */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 flex flex-col justify-between gap-4 border-b-2 border-[#3D3D3D] pb-6 lg:flex-row lg:items-end">
+          <div>
+            <div className="inline-flex items-center gap-2 border-2 border-[#D9531E] bg-[#1A1A1A] px-3 py-1 font-mono-tech text-xs font-bold tracking-widest text-[#D9531E] uppercase">
+              <span>[ SEKTION 04 // {t.eyebrow} ]</span>
             </div>
-
-            <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl leading-tight">
+            <h2 className="mt-4 text-3xl font-black uppercase tracking-tight text-[#E8E6E1] sm:text-5xl">
               {t.title}
             </h2>
+          </div>
+          <p className="max-w-xl text-sm font-medium text-[#A3A09A] border-l-4 border-[#D9531E] pl-4">
+            {t.subtitle}
+          </p>
+        </div>
 
-            <p className="text-base leading-relaxed text-zinc-300">
-              {t.subtitle}
-            </p>
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Left Column: Technical Specification Sheet */}
+          <div className="lg:col-span-4 border-2 border-[#3D3D3D] bg-[#1A1A1A] shadow-[6px_6px_0px_0px_#0D0D0D]">
+            <div className="flex items-center justify-between border-b-2 border-[#3D3D3D] bg-[#242424] px-5 py-3.5">
+              <span className="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#E8E6E1]">
+                BAUAKTE // SPEZIFIKATION
+              </span>
+              <span className="border border-[#E5A000] bg-[#E5A000] px-2 py-0.5 font-mono-tech text-xs font-black text-[#111111]">
+                {progressPercentage}%
+              </span>
+            </div>
 
-            {/* Live Selection Preview Box */}
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-950/90 p-6 shadow-xl">
-              <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
-                <span className="text-xs font-mono-tech uppercase tracking-wider text-zinc-400">
-                  STATUS • KONFIGURATOR
+            <div className="p-5 space-y-5">
+              <div>
+                <span className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#A3A09A] block mb-2">
+                  GEWÄHLTE GEWERKE ({selectedServices.length}):
                 </span>
-                <span className="rounded-full bg-[#E87700]/20 px-3 py-0.5 font-mono-tech text-xs font-bold text-[#E87700]">
-                  {progressPercentage}%
-                </span>
-              </div>
-
-              <div className="mt-4 space-y-3 text-sm">
-                <div>
-                  <span className="text-xs font-semibold text-zinc-400 uppercase block">
-                    Gewählte Bauleistungen ({selectedServices.length}):
-                  </span>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {getSelectedServiceLabels().length > 0 ? (
-                      getSelectedServiceLabels().map((lbl, idx) => (
-                        <span
-                          key={idx}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#E87700]/30 bg-[#E87700]/10 px-2.5 py-1 text-xs font-medium text-amber-200"
-                        >
-                          <Check className="h-3 w-3 text-[#E87700]" />
-                          {lbl}
-                        </span>
-                      ))
-                    ) : (
-                      <span className="text-xs italic text-zinc-500">—</span>
-                    )}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-zinc-800/80">
-                  <div>
-                    <span className="text-xs text-zinc-400 block">Region:</span>
-                    <span className="font-medium text-zinc-200 text-xs">{region}</span>
-                  </div>
-                  <div>
-                    <span className="text-xs text-zinc-400 block">Zeitplan:</span>
-                    <span className="font-medium text-zinc-200 text-xs">{timeline}</span>
-                  </div>
+                <div className="flex flex-col gap-1.5">
+                  {getSelectedServiceLabels().length > 0 ? (
+                    getSelectedServiceLabels().map((lbl, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-center gap-2 border border-[#3D3D3D] bg-[#222222] px-3 py-2 text-xs font-bold text-[#E8E6E1]"
+                      >
+                        <span className="h-2 w-2 bg-[#D9531E] shrink-0" />
+                        <span>{lbl}</span>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="border border-dashed border-[#525252] p-3 font-mono-tech text-xs text-[#A3A09A]">
+                      KEINE AUSWAHL
+                    </div>
+                  )}
                 </div>
               </div>
 
-              <div className="mt-6 rounded-xl bg-zinc-900/90 p-4 border border-zinc-800/80">
-                <p className="text-xs text-zinc-400">
-                  Direkter Telefonkontakt für eilige Ausschreibungen:
-                </p>
+              <div className="grid grid-cols-1 gap-3 border-t-2 border-[#3D3D3D] pt-4 font-mono-tech text-xs">
+                <div className="border border-[#3D3D3D] bg-[#222222] p-3">
+                  <span className="text-[10px] text-[#A3A09A] uppercase block">EINSATZGEBIET:</span>
+                  <span className="font-bold text-[#E8E6E1] mt-0.5 block">{region}</span>
+                </div>
+                <div className="border border-[#3D3D3D] bg-[#222222] p-3">
+                  <span className="text-[10px] text-[#A3A09A] uppercase block">AUSFÜHRUNGSSTART:</span>
+                  <span className="font-bold text-[#E5A000] mt-0.5 block">{timeline}</span>
+                </div>
+              </div>
+
+              {/* Direct Emergency / Tender Phone Block */}
+              <div className="border-2 border-[#525252] bg-[#222222] p-4">
+                <div className="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[#D9531E]">
+                  DIREKTLEITUNG VERGABE & DISPOSITION
+                </div>
                 <a
                   href={`tel:${COMPANY_INFO.phoneIntl}`}
-                  className="mt-1 inline-flex items-center gap-2 text-base font-bold text-white hover:text-[#E87700] transition"
+                  className="mt-1.5 flex items-center gap-2 font-mono-tech text-lg font-black text-[#E8E6E1] hover:text-[#D9531E]"
                 >
-                  <span>Tel: {COMPANY_INFO.phoneDisplay}</span>
-                  <span className="text-xs font-normal text-zinc-400">({COMPANY_INFO.hoursDe})</span>
+                  <Phone className="h-4 w-4 text-[#D9531E]" />
+                  <span>{COMPANY_INFO.phoneDisplay}</span>
                 </a>
+                <div className="mt-1 font-mono-tech text-[11px] text-[#A3A09A]">
+                  {COMPANY_INFO.hoursDe}
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Interactive 5-Step Wizard Card */}
-          <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-zinc-700/80 bg-zinc-950 p-6 shadow-2xl sm:p-10">
-              {/* Top Progress Bar & Step Indicators */}
-              <div className="mb-8">
-                <div className="flex items-center justify-between text-xs font-semibold text-zinc-400 mb-3">
-                  <span>
-                    {t.stepLabel} {step} {t.ofLabel} 5
-                  </span>
-                  <span className="font-mono-tech text-[#E87700] font-bold">{progressPercentage}%</span>
-                </div>
+          {/* Right Column: Heavy 5-Step Configurator Block */}
+          <div className="lg:col-span-8 border-2 border-[#525252] bg-[#222222] shadow-[8px_8px_0px_0px_#0D0D0D]">
+            {/* Top Step Matrix Bar */}
+            <div className="grid grid-cols-5 border-b-2 border-[#525252] bg-[#1A1A1A]">
+              {stepMeta.map(({ num, code, icon: Icon }) => {
+                const isActive = step === num;
+                const isCompleted = step > num;
+                return (
+                  <button
+                    key={num}
+                    type="button"
+                    onClick={() => {
+                      if (num === 1 || selectedServices.length > 0) {
+                        setErrorMsg(null);
+                        setStep(num);
+                      }
+                    }}
+                    className={`flex items-center justify-center gap-2 border-r-2 last:border-r-0 border-[#3D3D3D] py-4 font-mono-tech text-xs font-bold uppercase transition-none ${
+                      isActive
+                        ? 'bg-[#D9531E] text-[#111111]'
+                        : isCompleted
+                        ? 'bg-[#282828] text-[#E5A000] hover:bg-[#333333]'
+                        : 'bg-[#1A1A1A] text-[#A3A09A] hover:bg-[#242424] hover:text-[#E8E6E1]'
+                    }`}
+                  >
+                    {isCompleted ? (
+                      <Check className="h-4 w-4 stroke-[3]" />
+                    ) : (
+                      <Icon className="h-4 w-4 stroke-[2.2]" />
+                    )}
+                    <span>
+                      {t.stepLabel} {code}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
 
-                {/* Progress Track */}
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-800">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#E87700] to-amber-500 transition-all duration-300"
-                    style={{ width: `${progressPercentage}%` }}
-                  />
-                </div>
+            {/* Segmented Block Progress Bar */}
+            <div className="grid grid-cols-5 gap-1 bg-[#141414] p-1.5 border-b-2 border-[#3D3D3D]">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <div
+                  key={n}
+                  className={`h-2 ${
+                    n <= step ? 'bg-[#D9531E]' : 'bg-[#2A2A2A]'
+                  }`}
+                />
+              ))}
+            </div>
 
-                {/* Step Pills */}
-                <div className="mt-4 grid grid-cols-5 gap-2">
-                  {stepIcons.map(({ num, icon: Icon }) => {
-                    const isActive = step === num;
-                    const isCompleted = step > num;
-                    return (
-                      <button
-                        key={num}
-                        type="button"
-                        onClick={() => {
-                          if (num === 1 || selectedServices.length > 0) {
-                            setErrorMsg(null);
-                            setStep(num);
-                          }
-                        }}
-                        className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold transition border ${
-                          isActive
-                            ? 'border-[#E87700] bg-[#E87700]/15 text-white'
-                            : isCompleted
-                            ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
-                            : 'border-zinc-800 bg-zinc-900/60 text-zinc-500 hover:text-zinc-300'
-                        }`}
-                      >
-                        {isCompleted ? <Check className="h-3.5 w-3.5" /> : <Icon className="h-3.5 w-3.5" />}
-                        <span className="hidden sm:inline">0{num}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Error Alert */}
+            <div className="p-6 sm:p-10">
+              {/* Error Banner */}
               {errorMsg && (
-                <div className="mb-6 flex items-center gap-3 rounded-xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-200">
-                  <AlertCircle className="h-5 w-5 shrink-0 text-red-400" />
+                <div className="mb-6 flex items-center gap-3 border-2 border-[#E5A000] bg-[#1A1A1A] p-4 font-mono-tech text-xs font-bold text-[#E5A000] uppercase">
+                  <AlertTriangle className="h-5 w-5 shrink-0 text-[#E5A000]" />
                   <span>{errorMsg}</span>
                 </div>
               )}
 
-              {/* STEP 1: Services Selection */}
+              {/* STEP 1: Services */}
               {step === 1 && (
-                <div className="space-y-5">
-                  <div>
-                    <h3 className="text-xl font-bold text-white">{t.step1.question}</h3>
-                    <p className="mt-1 text-xs text-zinc-400">{t.step1.hint}</p>
+                <div className="space-y-6">
+                  <div className="border-b-2 border-[#3D3D3D] pb-4">
+                    <span className="font-mono-tech text-xs font-bold uppercase text-[#D9531E]">
+                      // POS. 01 — LEISTUNGSVERZEICHNIS
+                    </span>
+                    <h3 className="mt-1 text-xl sm:text-2xl font-black uppercase text-[#E8E6E1]">
+                      {t.step1.question}
+                    </h3>
+                    <p className="mt-1 font-mono-tech text-xs text-[#A3A09A] uppercase">
+                      [{t.step1.hint}]
+                    </p>
                   </div>
 
-                  <div className="grid gap-2.5 sm:grid-cols-2">
-                    {t.step1.options.map((option) => {
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {t.step1.options.map((option, idx) => {
                       const checked = selectedServices.includes(option.key);
                       return (
                         <button
                           key={option.key}
                           type="button"
                           onClick={() => toggleService(option.key)}
-                          className={`group flex items-start gap-3 rounded-xl border p-3.5 text-left transition ${
+                          className={`flex items-start gap-3.5 border-2 p-4 text-left transition-none ${
                             checked
-                              ? 'border-[#E87700] bg-[#E87700]/12 text-white shadow-sm'
-                              : 'border-zinc-800 bg-zinc-900/70 text-zinc-300 hover:border-zinc-700 hover:bg-zinc-900'
+                              ? 'border-[#D9531E] bg-[#1A1A1A] text-[#E8E6E1] shadow-[4px_4px_0px_0px_#D9531E]'
+                              : 'border-[#3D3D3D] bg-[#1A1A1A] text-[#A3A09A] hover:border-[#E8E6E1] hover:text-[#E8E6E1]'
                           }`}
                         >
                           <div
-                            className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition ${
+                            className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-2 ${
                               checked
-                                ? 'border-[#E87700] bg-[#E87700] text-white'
-                                : 'border-zinc-600 bg-zinc-950 group-hover:border-zinc-400'
+                                ? 'border-[#D9531E] bg-[#D9531E] text-[#111111]'
+                                : 'border-[#525252] bg-[#222222]'
                             }`}
                           >
-                            {checked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                            {checked && <Check className="h-3.5 w-3.5 stroke-[3.5]" />}
                           </div>
-                          <span className="text-sm font-medium leading-snug">{option.label}</span>
+                          <div>
+                            <span className="font-mono-tech text-[10px] font-bold text-[#D9531E] block">
+                              POS. {String(idx + 1).padStart(2, '0')}
+                            </span>
+                            <span className="text-sm font-bold uppercase leading-snug block mt-0.5">
+                              {option.label}
+                            </span>
+                          </div>
                         </button>
                       );
                     })}
@@ -342,33 +368,40 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                 </div>
               )}
 
-              {/* STEP 2: Location & Collaboration Mode */}
+              {/* STEP 2: Region & Collaboration Scope */}
               {step === 2 && (
                 <div className="space-y-6">
-                  <h3 className="text-xl font-bold text-white">{t.step2.question}</h3>
+                  <div className="border-b-2 border-[#3D3D3D] pb-4">
+                    <span className="font-mono-tech text-xs font-bold uppercase text-[#D9531E]">
+                      // POS. 02 — EINSATZORT & VERTRAGSART
+                    </span>
+                    <h3 className="mt-1 text-xl sm:text-2xl font-black uppercase text-[#E8E6E1]">
+                      {t.step2.question}
+                    </h3>
+                  </div>
 
                   <div>
-                    <label className="mb-2.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    <label className="mb-2.5 block font-mono-tech text-xs font-bold uppercase tracking-wider text-[#A3A09A]">
                       {t.step2.regionLabel}
                     </label>
-                    <div className="grid gap-2.5 sm:grid-cols-2">
+                    <div className="grid gap-3 sm:grid-cols-2">
                       {t.step2.regions.map((reg) => (
                         <button
                           key={reg}
                           type="button"
                           onClick={() => setRegion(reg)}
-                          className={`flex items-center gap-3 rounded-xl border p-3.5 text-left text-sm font-medium transition ${
+                          className={`flex items-center gap-3 border-2 p-4 text-left text-sm font-bold uppercase transition-none ${
                             region === reg
-                              ? 'border-[#E87700] bg-[#E87700]/15 text-white'
-                              : 'border-zinc-800 bg-zinc-900/70 text-zinc-300 hover:border-zinc-700'
+                              ? 'border-[#D9531E] bg-[#D9531E] text-[#111111] shadow-[4px_4px_0px_0px_#0D0D0D]'
+                              : 'border-[#3D3D3D] bg-[#1A1A1A] text-[#E8E6E1] hover:border-[#E8E6E1]'
                           }`}
                         >
                           <div
-                            className={`h-4 w-4 rounded-full border flex items-center justify-center ${
-                              region === reg ? 'border-[#E87700]' : 'border-zinc-600'
+                            className={`h-4 w-4 border-2 flex items-center justify-center shrink-0 ${
+                              region === reg ? 'border-[#111111] bg-[#111111]' : 'border-[#525252]'
                             }`}
                           >
-                            {region === reg && <div className="h-2 w-2 rounded-full bg-[#E87700]" />}
+                            {region === reg && <div className="h-1.5 w-1.5 bg-[#D9531E]" />}
                           </div>
                           <span>{reg}</span>
                         </button>
@@ -382,33 +415,31 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                       value={customLocation}
                       onChange={(e) => setCustomLocation(e.target.value)}
                       placeholder={t.step2.locationPlaceholder}
-                      className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#E87700] focus:outline-none"
+                      className="w-full border-2 border-[#525252] bg-[#1A1A1A] px-4 py-3.5 font-mono-tech text-sm text-[#E8E6E1] placeholder-[#6E6C68] focus:border-[#D9531E] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-2.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    <label className="mb-2.5 block font-mono-tech text-xs font-bold uppercase tracking-wider text-[#A3A09A]">
                       {t.step2.scopeLabel}
                     </label>
-                    <div className="grid gap-2.5">
+                    <div className="grid gap-3">
                       {t.step2.scopes.map((sc) => (
                         <button
                           key={sc}
                           type="button"
                           onClick={() => setScope(sc)}
-                          className={`flex items-center gap-3 rounded-xl border p-3.5 text-left text-sm font-medium transition ${
+                          className={`flex items-center gap-3 border-2 p-4 text-left text-sm font-bold uppercase transition-none ${
                             scope === sc
-                              ? 'border-[#E87700] bg-[#E87700]/15 text-white'
-                              : 'border-zinc-800 bg-zinc-900/70 text-zinc-300 hover:border-zinc-700'
+                              ? 'border-[#D9531E] bg-[#1A1A1A] text-[#E8E6E1] shadow-[4px_4px_0px_0px_#D9531E]'
+                              : 'border-[#3D3D3D] bg-[#1A1A1A] text-[#A3A09A] hover:border-[#E8E6E1] hover:text-[#E8E6E1]'
                           }`}
                         >
                           <div
-                            className={`h-4 w-4 rounded-full border flex items-center justify-center shrink-0 ${
-                              scope === sc ? 'border-[#E87700]' : 'border-zinc-600'
+                            className={`h-4 w-4 border-2 flex items-center justify-center shrink-0 ${
+                              scope === sc ? 'border-[#D9531E] bg-[#D9531E]' : 'border-[#525252]'
                             }`}
-                          >
-                            {scope === sc && <div className="h-2 w-2 rounded-full bg-[#E87700]" />}
-                          </div>
+                          />
                           <span>{sc}</span>
                         </button>
                       ))}
@@ -417,34 +448,39 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                 </div>
               )}
 
-              {/* STEP 3: Timeline & Scope */}
+              {/* STEP 3: Timeline */}
               {step === 3 && (
                 <div className="space-y-6">
-                  <h3 className="text-xl font-bold text-white">{t.step3.question}</h3>
+                  <div className="border-b-2 border-[#3D3D3D] pb-4">
+                    <span className="font-mono-tech text-xs font-bold uppercase text-[#D9531E]">
+                      // POS. 03 — RAHMENTERMINPLAN
+                    </span>
+                    <h3 className="mt-1 text-xl sm:text-2xl font-black uppercase text-[#E8E6E1]">
+                      {t.step3.question}
+                    </h3>
+                  </div>
 
                   <div>
-                    <label className="mb-2.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    <label className="mb-2.5 block font-mono-tech text-xs font-bold uppercase tracking-wider text-[#A3A09A]">
                       {t.step3.timelineLabel}
                     </label>
-                    <div className="grid gap-2.5 sm:grid-cols-2">
+                    <div className="grid gap-3 sm:grid-cols-2">
                       {t.step3.timelines.map((tl) => (
                         <button
                           key={tl}
                           type="button"
                           onClick={() => setTimeline(tl)}
-                          className={`flex items-center gap-3 rounded-xl border p-4 text-left text-sm font-medium transition ${
+                          className={`flex items-center gap-3 border-2 p-4 text-left text-sm font-bold uppercase transition-none ${
                             timeline === tl
-                              ? 'border-[#E87700] bg-[#E87700]/15 text-white'
-                              : 'border-zinc-800 bg-zinc-900/70 text-zinc-300 hover:border-zinc-700'
+                              ? 'border-[#D9531E] bg-[#D9531E] text-[#111111] shadow-[4px_4px_0px_0px_#0D0D0D]'
+                              : 'border-[#3D3D3D] bg-[#1A1A1A] text-[#E8E6E1] hover:border-[#E8E6E1]'
                           }`}
                         >
                           <div
-                            className={`h-4 w-4 rounded-full border flex items-center justify-center shrink-0 ${
-                              timeline === tl ? 'border-[#E87700]' : 'border-zinc-600'
+                            className={`h-4 w-4 border-2 flex items-center justify-center shrink-0 ${
+                              timeline === tl ? 'border-[#111111] bg-[#111111]' : 'border-[#525252]'
                             }`}
-                          >
-                            {timeline === tl && <div className="h-2 w-2 rounded-full bg-[#E87700]" />}
-                          </div>
+                          />
                           <span>{tl}</span>
                         </button>
                       ))}
@@ -452,7 +488,7 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    <label className="mb-2 block font-mono-tech text-xs font-bold uppercase tracking-wider text-[#A3A09A]">
                       {t.step3.volumeLabel}
                     </label>
                     <input
@@ -460,22 +496,29 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                       value={volume}
                       onChange={(e) => setVolume(e.target.value)}
                       placeholder={t.step3.volumePlaceholder}
-                      className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#E87700] focus:outline-none"
+                      className="w-full border-2 border-[#525252] bg-[#1A1A1A] px-4 py-3.5 font-mono-tech text-sm text-[#E8E6E1] placeholder-[#6E6C68] focus:border-[#D9531E] focus:outline-none"
                     />
                   </div>
                 </div>
               )}
 
-              {/* STEP 4: Documents & Project Description */}
+              {/* STEP 4: Technical Docs & Notes */}
               {step === 4 && (
                 <div className="space-y-6">
-                  <h3 className="text-xl font-bold text-white">{t.step4.question}</h3>
+                  <div className="border-b-2 border-[#3D3D3D] pb-4">
+                    <span className="font-mono-tech text-xs font-bold uppercase text-[#D9531E]">
+                      // POS. 04 — PLANUNGSUNTERLAGEN & BAUBESCHREIBUNG
+                    </span>
+                    <h3 className="mt-1 text-xl sm:text-2xl font-black uppercase text-[#E8E6E1]">
+                      {t.step4.question}
+                    </h3>
+                  </div>
 
                   <div>
-                    <label className="mb-2.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    <label className="mb-2.5 block font-mono-tech text-xs font-bold uppercase tracking-wider text-[#A3A09A]">
                       {t.step4.docsLabel}
                     </label>
-                    <div className="grid gap-2.5 sm:grid-cols-2">
+                    <div className="grid gap-3 sm:grid-cols-2">
                       {t.step4.docs.map((doc) => {
                         const checked = selectedDocs.includes(doc);
                         return (
@@ -483,18 +526,20 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                             key={doc}
                             type="button"
                             onClick={() => toggleDoc(doc)}
-                            className={`flex items-start gap-3 rounded-xl border p-3.5 text-left text-sm font-medium transition ${
+                            className={`flex items-start gap-3 border-2 p-4 text-left text-sm font-bold uppercase transition-none ${
                               checked
-                                ? 'border-[#E87700] bg-[#E87700]/15 text-white'
-                                : 'border-zinc-800 bg-zinc-900/70 text-zinc-300 hover:border-zinc-700'
+                                ? 'border-[#D9531E] bg-[#1A1A1A] text-[#E8E6E1] shadow-[4px_4px_0px_0px_#D9531E]'
+                                : 'border-[#3D3D3D] bg-[#1A1A1A] text-[#A3A09A] hover:border-[#E8E6E1] hover:text-[#E8E6E1]'
                             }`}
                           >
                             <div
-                              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
-                                checked ? 'border-[#E87700] bg-[#E87700] text-white' : 'border-zinc-600'
+                              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-2 ${
+                                checked
+                                  ? 'border-[#D9531E] bg-[#D9531E] text-[#111111]'
+                                  : 'border-[#525252]'
                               }`}
                             >
-                              {checked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                              {checked && <Check className="h-3.5 w-3.5 stroke-[3.5]" />}
                             </div>
                             <span>{doc}</span>
                           </button>
@@ -504,7 +549,7 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    <label className="mb-2 block font-mono-tech text-xs font-bold uppercase tracking-wider text-[#A3A09A]">
                       {t.step4.notesLabel}
                     </label>
                     <textarea
@@ -512,20 +557,27 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder={t.step4.notesPlaceholder}
-                      className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#E87700] focus:outline-none"
+                      className="w-full border-2 border-[#525252] bg-[#1A1A1A] px-4 py-3 font-mono-tech text-sm text-[#E8E6E1] placeholder-[#6E6C68] focus:border-[#D9531E] focus:outline-none"
                     />
                   </div>
                 </div>
               )}
 
-              {/* STEP 5: Contact Info & Direct Multi-Channel Send */}
+              {/* STEP 5: Final Contact & Submission */}
               {step === 5 && (
-                <div className="space-y-5">
-                  <h3 className="text-xl font-bold text-white">{t.step5.question}</h3>
+                <div className="space-y-6">
+                  <div className="border-b-2 border-[#3D3D3D] pb-4">
+                    <span className="font-mono-tech text-xs font-bold uppercase text-[#D9531E]">
+                      // POS. 05 — AUFTRAGGEBER & ÜBERMITTLUNG
+                    </span>
+                    <h3 className="mt-1 text-xl sm:text-2xl font-black uppercase text-[#E8E6E1]">
+                      {t.step5.question}
+                    </h3>
+                  </div>
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-zinc-300">
+                      <label className="mb-1.5 block font-mono-tech text-xs font-bold uppercase text-[#A3A09A]">
                         {t.step5.companyLabel}
                       </label>
                       <input
@@ -533,11 +585,11 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder={t.step5.companyPlaceholder}
-                        className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#E87700] focus:outline-none"
+                        className="w-full border-2 border-[#525252] bg-[#1A1A1A] px-4 py-3 text-sm text-[#E8E6E1] placeholder-[#6E6C68] focus:border-[#D9531E] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-zinc-300">
+                      <label className="mb-1.5 block font-mono-tech text-xs font-bold uppercase text-[#A3A09A]">
                         {t.step5.nameLabel}
                       </label>
                       <input
@@ -546,11 +598,11 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder={t.step5.namePlaceholder}
-                        className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#E87700] focus:outline-none"
+                        className="w-full border-2 border-[#525252] bg-[#1A1A1A] px-4 py-3 text-sm text-[#E8E6E1] placeholder-[#6E6C68] focus:border-[#D9531E] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-zinc-300">
+                      <label className="mb-1.5 block font-mono-tech text-xs font-bold uppercase text-[#A3A09A]">
                         {t.step5.emailLabel}
                       </label>
                       <input
@@ -559,11 +611,11 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder={t.step5.emailPlaceholder}
-                        className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#E87700] focus:outline-none"
+                        className="w-full border-2 border-[#525252] bg-[#1A1A1A] px-4 py-3 text-sm text-[#E8E6E1] placeholder-[#6E6C68] focus:border-[#D9531E] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-zinc-300">
+                      <label className="mb-1.5 block font-mono-tech text-xs font-bold uppercase text-[#A3A09A]">
                         {t.step5.phoneLabel}
                       </label>
                       <input
@@ -572,62 +624,62 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder={t.step5.phonePlaceholder}
-                        className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#E87700] focus:outline-none"
+                        className="w-full border-2 border-[#525252] bg-[#1A1A1A] px-4 py-3 text-sm text-[#E8E6E1] placeholder-[#6E6C68] focus:border-[#D9531E] focus:outline-none"
                       />
                     </div>
                   </div>
 
-                  {/* Privacy Consent Checkbox */}
-                  <label className="flex items-start gap-3 rounded-xl border border-zinc-800 bg-zinc-900/50 p-3.5 cursor-pointer">
+                  {/* Privacy Consent Block */}
+                  <label className="flex items-start gap-3 border-2 border-[#3D3D3D] bg-[#1A1A1A] p-4 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={privacyAccepted}
                       onChange={(e) => setPrivacyAccepted(e.target.checked)}
-                      className="mt-1 h-4 w-4 rounded border-zinc-600 accent-[#E87700]"
+                      className="mt-1 h-4 w-4 accent-[#D9531E]"
                     />
-                    <span className="text-xs leading-relaxed text-zinc-400">
+                    <span className="text-xs leading-relaxed text-[#A3A09A]">
                       {t.step5.privacyConsent}{' '}
                       <button
                         type="button"
                         onClick={() => onOpenLegal('privacy')}
-                        className="font-semibold text-[#E87700] underline hover:text-amber-400"
+                        className="font-bold text-[#D9531E] underline hover:text-[#E8E6E1]"
                       >
                         Datenschutzerklärung
                       </button>
                     </span>
                   </label>
 
-                  {/* Action Buttons: Email, WhatsApp, Copy */}
-                  <div className="grid gap-3 pt-2 sm:grid-cols-2">
+                  {/* Submit Buttons */}
+                  <div className="grid gap-4 pt-2 sm:grid-cols-2">
                     <button
                       type="button"
                       onClick={handleSendEmail}
-                      className="flex items-center justify-center gap-2.5 rounded-xl bg-[#E87700] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-[#E87700]/25 transition hover:bg-[#ff8c1a]"
+                      className="btn-steel-primary flex items-center justify-center gap-3 px-5 py-4 text-sm"
                     >
-                      <Send className="h-4 w-4" />
+                      <Send className="h-4 w-4 stroke-[2.5]" />
                       <span>{t.submitEmailBtn}</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={handleSendWhatsapp}
-                      className="flex items-center justify-center gap-2.5 rounded-xl border border-emerald-500/40 bg-emerald-600/20 px-5 py-4 text-sm font-bold text-emerald-300 transition hover:bg-emerald-600/30 hover:text-white"
+                      className="btn-steel-yellow flex items-center justify-center gap-3 px-5 py-4 text-sm"
                     >
-                      <MessageCircle className="h-4 w-4" />
+                      <MessageSquare className="h-4 w-4 stroke-[2.5]" />
                       <span>{t.submitWhatsappBtn}</span>
                     </button>
                   </div>
 
-                  <div className="flex items-center justify-between pt-1">
+                  <div className="flex items-center justify-between pt-2">
                     <button
                       type="button"
                       onClick={handleCopySummary}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-white transition"
+                      className="inline-flex items-center gap-2 border border-[#525252] bg-[#1A1A1A] px-3 py-2 font-mono-tech text-xs font-bold uppercase text-[#A3A09A] hover:border-[#E8E6E1] hover:text-[#E8E6E1]"
                     >
                       {copied ? (
                         <>
-                          <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                          <span className="text-emerald-400">{t.copiedToast}</span>
+                          <CheckSquare className="h-4 w-4 text-[#E5A000]" />
+                          <span className="text-[#E5A000]">{t.copiedToast}</span>
                         </>
                       ) : (
                         <>
@@ -640,19 +692,19 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                 </div>
               )}
 
-              {/* Bottom Navigation Buttons (Back / Further) */}
-              <div className="mt-8 flex items-center justify-between border-t border-zinc-800 pt-6">
+              {/* Bottom Navigation Bar */}
+              <div className="mt-8 flex items-center justify-between border-t-2 border-[#3D3D3D] pt-6">
                 <button
                   type="button"
                   onClick={handleBack}
                   disabled={step === 1}
-                  className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold transition ${
+                  className={`inline-flex items-center gap-2 border-2 px-6 py-3.5 font-mono-tech text-xs font-bold uppercase transition-none ${
                     step === 1
-                      ? 'cursor-not-allowed border-zinc-800/60 text-zinc-600'
-                      : 'border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-zinc-500 hover:text-white'
+                      ? 'cursor-not-allowed border-[#2E2E2E] bg-[#1A1A1A] text-[#525252]'
+                      : 'btn-steel-secondary'
                   }`}
                 >
-                  <ArrowLeft className="h-4 w-4" />
+                  <ArrowLeft className="h-4 w-4 stroke-[2.5]" />
                   <span>{t.backBtn}</span>
                 </button>
 
@@ -660,10 +712,10 @@ export const ProjectInquiryWizard: React.FC<ProjectInquiryWizardProps> = ({
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#E87700] px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#E87700]/25 transition hover:bg-[#ff8c1a]"
+                    className="btn-steel-primary inline-flex items-center gap-3 px-8 py-3.5 text-sm"
                   >
                     <span>{t.nextBtn}</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 stroke-[2.5]" />
                   </button>
                 )}
               </div>

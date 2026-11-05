@@ -156,7 +156,7 @@ export const translations = {
         {
           id: 'wasserbau',
           code: '04',
-          title: 'Wasseraufbereitungsanlagen & Hochbehälter',
+          title: 'Wasseraufbereitungs\u00ADanlagen & Hochbehälter',
           badge: 'Wasserbau',
           shortDesc:
             'Spezialbauwerke für die Wasserwirtschaft: Rundbehälter, Kläranlagen, Trinkwasser-Hochbehälter und Rückhaltebecken.',
